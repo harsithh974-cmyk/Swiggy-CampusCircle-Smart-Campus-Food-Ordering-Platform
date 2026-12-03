@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: swiggy-campuscircle
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AI_MODE
+        value: DEMO_RULE_ENGINE
+      - key: SWIGGY_MCP_ENDPOINT
+        value: https://mcp.swiggy.com/food
+      - key: SWIGGY_MCP_TOKEN
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: UPI_MERCHANT_VPA
+        sync: false
+      - key: UPI_MERCHANT_NAME
+        value: Swiggy CampusCircle

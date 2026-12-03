@@ -1,0 +1,10 @@
+# Build outputs & dependencies
+frontend/node_modules/
+frontend/dist/
+backend/target/
+backend/src/main/resources/static/
+
+# Local H2 database & environment secrets
+backend/data/
+.env
+*.log

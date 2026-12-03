@@ -1,0 +1,23 @@
+services:
+  campuscircle:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      JWT_SECRET: "${JWT_SECRET:-change-this-to-a-32-char-production-secret}"
+      AI_MODE: "${AI_MODE:-DEMO_RULE_ENGINE}"
+      SWIGGY_MCP_ENDPOINT: "${SWIGGY_MCP_ENDPOINT:-https://mcp.swiggy.com/food}"
+      SWIGGY_MCP_TOKEN: "${SWIGGY_MCP_TOKEN:-}"
+      RAZORPAY_KEY_ID: "${RAZORPAY_KEY_ID:-}"
+      RAZORPAY_KEY_SECRET: "${RAZORPAY_KEY_SECRET:-}"
+      UPI_MERCHANT_VPA: "${UPI_MERCHANT_VPA:-}"
+      UPI_MERCHANT_NAME: "${UPI_MERCHANT_NAME:-Swiggy CampusCircle}"
+    volumes:
+      - campuscircle_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  campuscircle_data:
